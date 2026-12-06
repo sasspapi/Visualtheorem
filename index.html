@@ -132,6 +132,40 @@
     [data-r~="stat"] { font-size: 12px !important; padding: 0 22px !important; }
     [data-r~="lb-close"] { top: 14px !important; right: 14px !important; }
   }
+
+  /* ── VT UPDATE: particle headline + side-by-side team ── */
+  html.vt-dots h1[data-r~="hero-h1"] { position: relative; }
+  html.vt-dots [data-r~="hero-h1"] [data-r~="hero-line"] > span,
+  html.vt-dots [data-r~="hero-h1"] [data-r~="hero-line"] > span em { color: transparent !important; }
+  canvas#vtDots { position: absolute; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .9s ease; }
+  canvas#vtDots.on { opacity: 1; }
+  [data-r~="team-grid"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  [data-r~="team-grid"] > * { border-right: 1px solid #E2E5EC; border-bottom: none !important; }
+  [data-r~="team-grid"] > *:last-child { border-right: none; }
+  @media (max-width: 860px) {
+    [data-r~="team-grid"] { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; border-bottom: 1px solid #E2E5EC; }
+    [data-r~="team-grid"] > * { flex: 0 0 82% !important; scroll-snap-align: start; }
+  }
+
+  /* ── VT UPDATE: camera-lens cursor ── */
+  html.vt-lens, html.vt-lens * { cursor: none !important; }
+  html.vt-lens input, html.vt-lens textarea, html.vt-lens select { cursor: text !important; }
+  #vtLens { position: fixed; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
+    pointer-events: none; z-index: 2147483000; opacity: 0; transition: opacity .25s ease; will-change: transform;
+    background:
+      radial-gradient(circle at 50% 50%, #05060a 0 11%, rgba(10,12,20,.0) 12%),
+      radial-gradient(circle at 36% 30%, rgba(120,170,255,.75) 0 7%, transparent 15%),
+      radial-gradient(circle at 66% 28%, rgba(170,110,255,.55) 0 5%, transparent 12%),
+      radial-gradient(circle at 56% 66%, rgba(150,220,120,.55) 0 7%, transparent 16%),
+      radial-gradient(circle at 42% 62%, rgba(230,200,90,.5) 0 6%, transparent 14%),
+      radial-gradient(circle at 50% 50%, #0b0d14 0 38%, #1a1d26 40%, #07080c 47%, transparent 48%),
+      repeating-radial-gradient(circle at 50% 50%, #2a2b2e 0 1.5px, #0d0d0f 1.5px 3px);
+    box-shadow: inset 0 0 0 1.5px #55575c, inset 0 0 0 3px #0a0a0b, 0 6px 18px rgba(0,0,0,.35); }
+  #vtLens::before { content: ''; position: absolute; inset: 31% ; border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 0 0 8px rgba(80,140,255,.35); }
+  #vtLens::after { content: ''; position: absolute; left: 40%; top: 36%; width: 10%; height: 10%; border-radius: 50%;
+    background: rgba(255,255,255,.55); filter: blur(1px); }
+  #vtLens.show { opacity: 1; }
 </style>
 <script src="./image-slot.js"></script>
 </helmet>
@@ -364,9 +398,9 @@
       <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: #6B7280; margin-bottom: 14px;">The Head Chefs</div>
       <h2 style="font-family: 'Times New Roman', Times, serif; font-weight: 700; font-size: clamp(44px, 6vw, 110px); line-height: 0.88; letter-spacing: 0.005em; margin: 0;">A Few People,<br>Many Disciplines.</h2>
     </div>
-    <div>
+    <div data-r="team-grid">
       <sc-for list="{{ team }}" as="member" hint-placeholder-count="3">
-        <div data-r="team-row" style="display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 48px; padding: 44px max(48px, 5vw); border-bottom: 1px solid #E2E5EC;">
+        <div data-r="team-row" style="display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: 48px clamp(24px, 3vw, 48px) 56px;">
           <div data-r="team-photo" style="width: 200px; height: 200px; border-radius: 50%; overflow: hidden; background: #0F0F0F; flex-shrink: 0;">
             <img ref="{{ member.photoRef }}" alt="{{ member.name }}" style="width: 100%; height: 100%; object-fit: cover; display: block; object-position: {{ member.objectPosition }};">
           </div>
@@ -609,7 +643,7 @@ class Component extends DCLogic {
   ].map((c, i) => ({ ...c, slotId: 'client-' + i }));
 
   team = [
-    { slotId: 'team-arun', num: '01', placeholder: 'Add Arun portrait', photo: 'assets/web/team-arun.webp', objectPosition: 'center', name: 'Arun Vijay', role: 'Executive Producer & International Production Specialist', bio: "Over a decade behind the camera, working across agency and in-house teams on campaigns for Honda, TVS, Bosch, Diageo, Xiaomi, Tata, Reliance and Toyota. His approach is simple: understand the business problem before the brief, then build the film that solves it. He borrows from outside advertising — a film watched too many times, a meal someone clearly took their time over — and speaks around nine languages, so a crew in Mumbai, London or Dubai runs like one set. He'd rather do the hard thinking early than fix it in the edit." },
+    { slotId: 'team-arun', num: '01', placeholder: 'Add Arun portrait', photo: 'assets/web/team-arun.webp', objectPosition: 'center', name: 'Arun Vijay', role: 'Founder / Executive Producer', bio: "Over a decade behind the camera, working across agency and in-house teams on campaigns for Honda, TVS, Bosch, Diageo, Xiaomi, Tata, Reliance and Toyota. His approach is simple: understand the business problem before the brief, then build the film that solves it. He borrows from outside advertising — a film watched too many times, a meal someone clearly took their time over — and speaks around nine languages, so a crew in Mumbai, London or Dubai runs like one set. He'd rather do the hard thinking early than fix it in the edit." },
     { slotId: 'team-nikita', num: '02', placeholder: 'Add Nikita portrait', photo: 'assets/web/team-nikita.webp', objectPosition: 'center 12%', name: 'Nikita Eliza Jacob', role: 'Partner — Middle East', bio: "Her career began at Vogue India, and her work has since appeared in Vogue Arabia, Elle Arabia, Elle India, Harper's Bazaar Vietnam and Emmy Magazine. Over six years she has led celebrity styling, commercials, music videos and large-scale fashion campaigns from first concept to final frame. With an MA in Fashion Art Direction from San Francisco's Academy of Art University, she has styled Jonathan Bailey, Matt Bomer, Nava Mau, Edgar Ramirez and the Wayans family." },
     { slotId: 'team-harthika', num: '03', placeholder: 'Add Harthika portrait', photo: 'assets/web/team-harthika.webp', objectPosition: 'center 6%', name: 'Harthika Naidu', role: 'Creative producer', bio: "Part producer, part stylist, all instinct. College couldn't hold her to one major, so she took three — psychology, visual communication and performing arts — and accidentally built the perfect training for advertising. She cut her teeth in production, learning how campaigns get built from the call sheet up, but kept wandering into the wardrobe department. Five years on, she's the one who locks the schedule at 9am and re-pins a hemline at 9:05. On most shoots, she's doing both, happily." },
   ];
@@ -1036,6 +1070,159 @@ class Component extends DCLogic {
   }
 }
 
+</script>
+
+<script>
+/* VT UPDATE: ~4000-dot particle headline (scatters from the pointer, then drifts back) */
+(function () {
+  var TARGET = 4000, PAD = 70, cv = null, ctx, n = 0, px, py, ox, oy, vx, vy, kk;
+  var W = 0, H = 0, dpr = 1, dotR = 1.3, R = 100, mx = -9999, my = -9999;
+  var visible = true, running = false, hero = null, h1 = null, still = false;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  function build() {
+    h1 = document.querySelector('h1[data-r~="hero-h1"]');
+    if (!h1) return false;
+    hero = h1.closest('[data-r~="hero"]') || h1.parentNode;
+    var lines = h1.querySelectorAll('[data-r~="hero-line"]');
+    if (!lines.length) return false;
+    var hr = h1.getBoundingClientRect();
+    if (hr.width < 50) return false;
+    var fs = parseFloat(getComputedStyle(h1).fontSize);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.ceil(hr.width) + PAD * 2; H = Math.ceil(hr.height) + PAD * 2;
+
+    if (!cv || !cv.isConnected) {
+      cv = document.getElementById('vtDots') || document.createElement('canvas');
+      cv.id = 'vtDots'; cv.setAttribute('aria-hidden', 'true');
+      h1.appendChild(cv); ctx = cv.getContext('2d');
+    }
+    cv.style.left = -PAD + 'px'; cv.style.top = -PAD + 'px';
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+
+    var off = document.createElement('canvas'); off.width = W; off.height = H;
+    var oc = off.getContext('2d', { willReadFrequently: true });
+    oc.fillStyle = '#000';
+    var sp = -0.008 * fs;
+    Array.prototype.forEach.call(lines, function (ln, i) {
+      var r = ln.getBoundingClientRect();
+      var italic = i === lines.length - 1;
+      var txt = ln.textContent.replace(/\s+/g, ' ').trim();
+      oc.font = (italic ? 'italic ' : '') + '700 ' + fs + 'px "Times New Roman", Times, serif';
+      if ('letterSpacing' in oc) oc.letterSpacing = sp + 'px';
+      var m = oc.measureText(txt);
+      var asc = m.fontBoundingBoxAscent || fs * 0.891, desc = m.fontBoundingBoxDescent || fs * 0.216;
+      var base = (r.top - hr.top) + (fs - (asc + desc)) / 2 + asc + PAD;
+      var right = getComputedStyle(ln).textAlign === 'right';
+      var x = (right ? (r.right - hr.left) - m.width : (r.left - hr.left)) + PAD;
+      oc.fillText(txt, x, base);
+    });
+    var data = oc.getImageData(0, 0, W, H).data, area = 0, x, y;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) if (data[(y * W + x) * 4 + 3] > 128) area++;
+    if (!area) return false;
+    var step = Math.sqrt(area / TARGET), xs = [], ys = [];
+    for (y = step / 2; y < H; y += step) for (x = step / 2; x < W; x += step) {
+      var jx = x + (Math.random() - .5) * step * .6, jy = y + (Math.random() - .5) * step * .6;
+      var ix = Math.min(W - 1, Math.max(0, Math.round(jx))), iy = Math.min(H - 1, Math.max(0, Math.round(jy)));
+      if (data[(iy * W + ix) * 4 + 3] > 128) { xs.push(jx); ys.push(jy); }
+    }
+    n = xs.length;
+    px = new Float32Array(xs); py = new Float32Array(ys);
+    ox = new Float32Array(xs); oy = new Float32Array(ys);
+    vx = new Float32Array(n); vy = new Float32Array(n); kk = new Float32Array(n);
+    for (var i = 0; i < n; i++) kk[i] = 0.014 + Math.random() * 0.03;
+    dotR = Math.max(0.9, step * 0.44);
+    R = Math.max(80, Math.min(170, fs * 0.5));
+    window.__vtDots = n;
+    root.classList.add('vt-dots');
+    draw(); cv.classList.add('on');
+    if (!running) { running = true; requestAnimationFrame(tick); }
+    return true;
+  }
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    for (var i = 0; i < n; i++) { ctx.moveTo(px[i] + dotR, py[i]); ctx.arc(px[i], py[i], dotR, 0, 6.2832); }
+    ctx.fill();
+  }
+  function tick() {
+    if (!visible) { running = false; return; }
+    var R2 = R * R, moving = false;
+    for (var i = 0; i < n; i++) {
+      var dx = px[i] - mx, dy = py[i] - my, d2 = dx * dx + dy * dy;
+      if (!reduce && d2 < R2) {
+        var d = Math.sqrt(d2) || .001, s = 1 - d / R, f = s * s * 15;
+        vx[i] += (dx / d) * f + (Math.random() - .5) * f * .5;
+        vy[i] += (dy / d) * f + (Math.random() - .5) * f * .5;
+      }
+      vx[i] += (ox[i] - px[i]) * kk[i]; vy[i] += (oy[i] - py[i]) * kk[i];
+      vx[i] *= .9; vy[i] *= .9; px[i] += vx[i]; py[i] += vy[i];
+      if (Math.abs(vx[i]) > .02 || Math.abs(vy[i]) > .02) moving = true;
+    }
+    if (moving || !still) draw();
+    still = !moving;
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (!cv || !cv.isConnected) return;
+    var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; still = false;
+  }, { passive: true });
+  document.addEventListener('pointerleave', function () { mx = my = -9999; });
+  window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') mx = my = -9999; });
+
+  var rt;
+  function schedule(ms) { clearTimeout(rt); rt = setTimeout(function () { build(); }, ms); }
+  function boot(tries) {
+    if (build()) return;
+    if (tries < 40) setTimeout(function () { boot(tries + 1); }, 150);
+  }
+  window.addEventListener('resize', function () { schedule(200); });
+  window.addEventListener('load', function () { setTimeout(function () { boot(0); }, 1300); });
+  /* if the page framework re-renders the headline, rebuild once */
+  setInterval(function () {
+    var h = document.querySelector('h1[data-r~="hero-h1"]');
+    if (h && (!cv || !cv.isConnected || !h.contains(cv))) { cv = null; build(); }
+  }, 1500);
+  var hs = document.querySelector('h1[data-r~="hero-h1"]');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !running && n) { running = true; requestAnimationFrame(tick); }
+    }).observe(document.body.querySelector('[data-r~="hero"]') || document.body);
+  }
+})();
+</script>
+
+<script>
+/* VT UPDATE: camera-lens cursor */
+(function () {
+  if (window.matchMedia && matchMedia('(hover: none)').matches) return;
+  var el = document.createElement('div'); el.id = 'vtLens'; el.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(el);
+  document.documentElement.classList.add('vt-lens');
+  var tx = -100, ty = -100, x = -100, y = -100, big = false, down = false, run = false;
+  function loop() {
+    x += (tx - x) * .28; y += (ty - y) * .28;
+    el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (down ? .82 : big ? 1.35 : 1) + ')';
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    tx = e.clientX; ty = e.clientY;
+    el.classList.add('show');
+    var t = e.target;
+    big = !!(t && t.closest && t.closest('a, button, [role="button"], [onclick], select, input, textarea, label')) ||
+          (t && getComputedStyle(t).cursor === 'pointer');
+    if (!run) { x = tx; y = ty; run = true; loop(); }
+  }, { passive: true });
+  document.addEventListener('pointerleave', function () { el.classList.remove('show'); });
+  window.addEventListener('pointerdown', function () { down = true; });
+  window.addEventListener('pointerup', function () { down = false; });
+})();
 </script>
 </body>
 </html>
